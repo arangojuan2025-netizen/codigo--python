@@ -1,0 +1,50 @@
+# ==============================
+# SISTEMA DE PROMOCIÓN RESTAURANTE
+# ==============================
+
+# Matriz del menú
+# [Nombre del Producto, Categoría, Precio Base]
+
+menu = [
+    ["Hamburguesa", "Comida Rapida", 25000],
+    ["Pizza", "Comida Rapida", 30000],
+    ["Ensalada", "Saludable", 18000],
+    ["Sushi", "Japonesa", 45000],
+    ["Pasta", "Italiana", 27000],
+    ["Jugo Natural", "Bebida", 10000]
+]
+
+# Función para calcular el precio final
+def calcular_precio(nombre, categoria, precio_base):
+    
+    categoria_objetivo = "Comida Rapida"
+    umbral = 20000
+    descuento = 0.15
+
+    # Verificar condiciones
+    if categoria == categoria_objetivo and precio_base > umbral:
+        precio_final = precio_base - (precio_base * descuento)
+    else:
+        precio_final = precio_base
+
+    return precio_final
+
+
+# Mostrar resultados
+print("====== MENÚ DEL RESTAURANTE ======\n")
+
+for producto in menu:
+
+    nombre = producto[0]
+    categoria = producto[1]
+    precio_base = producto[2]
+
+    # Llamar función
+    precio_final = calcular_precio(nombre, categoria, precio_base)
+
+    # Mostrar información
+    print("Producto:", nombre)
+    print("Categoría:", categoria)
+    print("Precio Base: $", precio_base)
+    print("Precio Final: $", round(precio_final))
+    print("----------------------------------")
